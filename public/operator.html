@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>RelayDesk · Оператор</title>
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/operator.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <span><i style="mask-image: url(/icons/headset.svg)"></i></span
+        >RelayDesk
+      </div>
+      <strong>Оператор</strong><small id="networkState"></small
+      ><button id="exit" hidden>Вийти</button>
+    </header>
+    <form id="login" class="card" hidden>
+      <h2>Панель оператора</h2>
+      <p>Введіть ключ, який надав адміністратор RelayDesk.</p>
+      <input
+        id="token"
+        type="password"
+        required
+        placeholder="Ключ оператора"
+        autocomplete="off"
+      /><button class="primary">Увійти</button>
+      <p role="alert"></p>
+    </form>
+    <div id="desk" hidden>
+      <div class="queue">
+        <div class="tools">
+          <h2>Діалоги <span id="count"></span></h2>
+          <input type="search" placeholder="Пошук у повідомленнях" id="query" />
+          <div id="filters">
+            <button data-filter="all">Усі</button
+            ><button data-filter="waiting">Очікують</button
+            ><button data-filter="human">У роботі</button
+            ><button data-filter="bot">AI</button
+            ><button data-filter="closed">Архів</button>
+          </div>
+        </div>
+        <div id="rows"></div>
+      </div>
+      <div class="thread">
+        <div id="empty">
+          <i style="mask-image: url(/icons/messages-square.svg)"></i>
+          <h2>Оберіть діалог</h2>
+          <p>Нові звернення з’являться в черзі автоматично.</p>
+        </div>
+        <div id="room" hidden>
+          <div class="bar">
+            <button id="back" aria-label="До черги">←</button>
+            <div><b id="who"></b><small id="stage"></small></div>
+            <button id="take" class="primary">Взяти в роботу</button
+            ><button id="closeChat">Завершити</button>
+          </div>
+          <div id="log" role="log"></div>
+          <form id="compose">
+            <div id="quick">
+              <button type="button">Вітаю! Чим можу допомогти?</button
+              ><button type="button">Хвилинку, перевіряю.</button
+              ><button type="button">Дякую за звернення!</button>
+            </div>
+            <div class="editor">
+              <textarea
+                id="reply"
+                rows="2"
+                placeholder="Напишіть відповідь…"
+                aria-label="Відповідь"
+                required
+                maxlength="2000"
+              ></textarea
+              ><button aria-label="Надіслати" class="primary">
+                <i style="mask-image: url(/icons/send.svg)"></i>
+              </button>
+            </div>
+            <small>Enter — надіслати · Shift + Enter — новий рядок</small>
+          </form>
+        </div>
+      </div>
+    </div>
+    <div id="toast" role="status"></div>
+    <script type="module" src="/operator.js"></script>
+  </body>
+</html>

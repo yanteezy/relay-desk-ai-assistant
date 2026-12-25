@@ -1,0 +1,23 @@
+services:
+  relaydesk:
+    build: .
+    ports:
+      - "127.0.0.1:3000:3000"
+    environment:
+      - ADMIN_TOKEN
+      - AI_BASE_URL
+      - AI_KEY
+      - AI_MODEL
+      - OPENAI_API_KEY
+      - ANTHROPIC_API_KEY
+      - GEMINI_API_KEY
+      - OLLAMA_URL
+      - RELAY_CONFIG=/config/connections.json
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - support:/app/data
+      - ./config:/config:ro
+    restart: unless-stopped
+volumes:
+  support: {}

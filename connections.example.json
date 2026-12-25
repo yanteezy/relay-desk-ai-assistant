@@ -1,0 +1,48 @@
+{
+  "OPENAI_API_KEY": "",
+  "ANTHROPIC_API_KEY": "",
+  "GEMINI_API_KEY": "",
+  "OLLAMA_URL": "http://127.0.0.1:11434/v1",
+  "sources": [
+    {
+      "type": "sqlite",
+      "name": "FAQ sqlite",
+      "url": "C:/Support/faq.sqlite",
+      "table": "faq",
+      "question": "question",
+      "answer": "answer"
+    },
+    {
+      "type": "postgres",
+      "name": "FAQ postgres",
+      "url": "postgresql://reader:CHANGE_ME@db.example.org/shop",
+      "table": "faq",
+      "question": "question",
+      "answer": "answer"
+    },
+    {
+      "type": "mysql",
+      "name": "FAQ mysql",
+      "url": "mysql://reader:CHANGE_ME@db.example.org/shop",
+      "table": "faq",
+      "question": "question",
+      "answer": "answer"
+    },
+    {
+      "type": "mariadb",
+      "name": "FAQ mariadb",
+      "url": "mysql://reader:CHANGE_ME@db.example.org/shop",
+      "table": "faq",
+      "question": "question",
+      "answer": "answer"
+    },
+    {
+      "type": "mongodb",
+      "name": "FAQ mongodb",
+      "url": "mongodb://reader:CHANGE_ME@db.example.org/shop",
+      "table": "faq",
+      "question": "question",
+      "answer": "answer"
+    }
+  ]
+}
